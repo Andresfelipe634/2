@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
+import com.terrabovino.backend.model.Usuario;
+import com.terrabovino.backend.repository.UsuarioRepository;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -22,6 +24,7 @@ public class ProduccionLecheServiceImpl implements ProduccionLecheService {
 
     private final ProduccionLecheRepository produccionLecheRepository;
     private final BovinoRepository bovinoRepository;
+    private final UsuarioRepository usuarioRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -44,13 +47,12 @@ public class ProduccionLecheServiceImpl implements ProduccionLecheService {
         Bovino bovino = bovinoRepository.findById(request.getBovinoId())
                 .orElseThrow(() -> new ResourceNotFoundException("Bovino no encontrado con ID: " + request.getBovinoId()));
 
-        BigDecimal total = request.getLitrosTotal();
-        if (total == null && request.getLitrosManana() != null && request.getLitrosTarde() != null) {
-            total = request.getLitrosManana().add(request.getLitrosTarde());
-        }
+        BigDecimal total = request.getLitrosManana().add(request.getLitrosTarde());
+        Usuario responsable = request.getResponsableId() == null ? null : usuarioRepository.findById(request.getResponsableId()).orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado"));
 
         ProduccionLeche registro = ProduccionLeche.builder()
                 .bovino(bovino)
+                .responsable(responsable)
                 .fechaOrdeno(request.getFechaOrdeno())
                 .litrosManana(request.getLitrosManana())
                 .litrosTarde(request.getLitrosTarde())

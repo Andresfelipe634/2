@@ -57,6 +57,15 @@ public class PotreroServiceImpl implements PotreroService {
         return convertirAResponseDTO(potreroRepository.save(potrero));
     }
 
+    @Override
+    public PotreroResponseDTO actualizar(Long id, PotreroRequestDTO request) {
+        Potrero p = potreroRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Potrero no encontrado"));
+        // No se cambia la finca del potrero: podría dejar bovinos vinculados a otra finca.
+        if (!p.getFinca().getId().equals(request.getFincaId())) throw new IllegalArgumentException("No se permite cambiar la finca de un potrero existente");
+        p.setNombre(request.getNombre()); p.setCodigoPotrero(request.getCodigoPotrero()); p.setAreaHectareas(request.getAreaHectareas()); p.setTipoPasto(request.getTipoPasto()); p.setCapacidadBovinos(request.getCapacidadBovinos()); p.setObservaciones(request.getObservaciones());
+        if(request.getEstado()!=null) p.setEstado(request.getEstado());
+        return convertirAResponseDTO(potreroRepository.save(p));
+    }
     private PotreroResponseDTO convertirAResponseDTO(Potrero p) {
         return PotreroResponseDTO.builder()
                 .id(p.getId())

@@ -32,4 +32,8 @@ public class PotreroController {
     public ResponseEntity<PotreroResponseDTO> crear(@Valid @RequestBody PotreroRequestDTO request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(potreroService.crear(request));
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<PotreroResponseDTO> actualizar(@PathVariable Long id,@Valid @RequestBody PotreroRequestDTO request) {
+        return ResponseEntity.ok(potreroService.actualizar(id,request));
+    }
 }
