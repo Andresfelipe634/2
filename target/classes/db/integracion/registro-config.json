@@ -1,0 +1,1689 @@
+{
+  "tables": {
+    "analisis_laboratorio": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "tipo_analisis": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_muestreo": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "laboratorio_nombre": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "resultado_diagnostico": {
+          "type": "TEXT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "archivo_resultado_url": {
+          "type": "VARCHAR(255)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "aplicacion_vitaminas": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "producto_vitamina": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "dosis_ml": {
+          "type": "DECIMAL(5,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_aplicacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "certificados_sanitarios": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "numero_certificado": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "entidad_emisora": {
+          "type": "VARCHAR(100)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "fecha_emision": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_vencimiento": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "finalidad": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "condiciones_climaticas": {
+      "scope": "finca_id = ?",
+      "writable": true,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "fecha_registro": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "temperatura_c": {
+          "type": "DECIMAL(4,1)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "precipitacion_mm": {
+          "type": "DECIMAL(5,1)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "humedad_relativa_pct": {
+          "type": "DECIMAL(4,1)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "velocidad_viento_kmh": {
+          "type": "DECIMAL(4,1)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "consumo_agua": {
+      "scope": "finca_id = ?",
+      "writable": true,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "potrero_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "potreros"
+        },
+        "lote_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "fecha_registro": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "lectura_medidor_m3": {
+          "type": "DECIMAL(10,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "consumo_diario_litros": {
+          "type": "DECIMAL(10,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "calidad_agua": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "control_fertilidad": {
+      "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "hembra_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_evaluacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "condicion_uterina": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "estado_ovario": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "apta_reproduccion": {
+          "type": "TINYINT(1)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "veterinario_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "controles_veterinarios": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_control": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "tipo_control": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "hallazgos_clinicos": {
+          "type": "TEXT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "recomendaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "veterinario_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "cuarentena": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_ingreso": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_salida_prevista": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_salida_real": {
+          "type": "DATE",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "motivo_cuarentena": {
+          "type": "VARCHAR(150)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "estado_sanitario": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "desparasitaciones": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "producto": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "dosis_ml": {
+          "type": "DECIMAL(5,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "via_administracion": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_aplicacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "proxima_fecha": {
+          "type": "DATE",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "destetes": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "madre_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_destete": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "peso_destete_kg": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "edad_meses": {
+          "type": "INT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "lote_destino_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "eventos_calendario": {
+      "scope": "finca_id = ?",
+      "writable": false,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "tipo_evento": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "titulo": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_evento": {
+          "type": "TIMESTAMP",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "lote_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "estado_recordatorio": {
+          "type": "VARCHAR(20)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        }
+      }
+    },
+    "gestaciones": {
+      "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "hembra_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_confirmacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "metodo_diagnostico": {
+          "type": "ENUM('Palpacion', 'Ecografia', 'Analisis Sanguineo')",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "dias_gestacion_estimados": {
+          "type": "INT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_probable_parto": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "veterinario_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "estado_gestacion": {
+          "type": "ENUM('En Curso', 'Parto Normal', 'Aborto', 'Interrumpida')",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        }
+      }
+    },
+    "inseminaciones": {
+      "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "hembra_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "codigo_pajilla_toro": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "raza_toro": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_inseminacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "tecnico_inseminador_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "insumos": {
+      "scope": "finca_id = ?",
+      "writable": true,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "codigo_insumo": {
+          "type": "VARCHAR(30)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "nombre": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "categoria": {
+          "type": "ENUM('Alimentos', 'Medicamentos', 'Vitaminas', 'Suplementos', 'Equipos')",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "unidad_medida": {
+          "type": "VARCHAR(20)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "stock_actual": {
+          "type": "DECIMAL(10,2)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "stock_minimo": {
+          "type": "DECIMAL(10,2)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "precio_unitario": {
+          "type": "DECIMAL(10,2)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "fecha_vencimiento": {
+          "type": "DATE",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "lote_fabricante": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "mantenimiento_equipos": {
+      "scope": "equipo_id IN (SELECT id FROM maquinaria_equipos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "equipo_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "maquinaria_equipos"
+        },
+        "tipo_mantenimiento": {
+          "type": "ENUM('Preventivo', 'Correctivo')",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_mantenimiento": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "descripcion_trabajo": {
+          "type": "TEXT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "costo_mantenimiento": {
+          "type": "DECIMAL(10,2)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "tecnico_responsable": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "maquinaria_equipos": {
+      "scope": "finca_id = ?",
+      "writable": true,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "nombre_equipo": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "marca_modelo": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "numero_serie": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "fecha_adquisicion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "estado_operativo": {
+          "type": "ENUM('Operativo', 'En Mantenimiento', 'Fuera de Servicio')",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        }
+      }
+    },
+    "montas": {
+      "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "hembra_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "toro_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_monta": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "tipo_monta": {
+          "type": "ENUM('Directa', 'Controlada')",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "mortalidad": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_muerte": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "causa_principal": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "diagnostico_veterinario": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "acta_disposicion_url": {
+          "type": "VARCHAR(255)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "movimientos_ganado": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "tipo_movimiento": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "potrero_origen_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "potreros"
+        },
+        "potrero_destino_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "potreros"
+        },
+        "lote_origen_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "lote_destino_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "fecha_movimiento": {
+          "type": "TIMESTAMP",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "motivo": {
+          "type": "VARCHAR(255)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "nacimientos": {
+      "scope": "parto_id IN (SELECT p.id FROM partos p JOIN bovinos b ON b.id=p.hembra_id WHERE b.finca_id=?)",
+      "writable": false,
+      "columns": {
+        "parto_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "partos"
+        },
+        "cria_bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "sexo_cria": {
+          "type": "ENUM('Macho', 'Hembra')",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "peso_nacimiento_kg": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "vigor_cria": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "estado_cria": {
+          "type": "ENUM('Viviendo', 'Nacido Muerto', 'Fallecido Postparto')",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        }
+      }
+    },
+    "otros_productos": {
+      "scope": "finca_id = ?",
+      "writable": true,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "producto_nombre": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_recoleccion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "cantidad": {
+          "type": "DECIMAL(10,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "unidad_medida": {
+          "type": "VARCHAR(20)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "destino_uso": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "partos": {
+      "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "hembra_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_parto": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "tipo_parto": {
+          "type": "ENUM('Eutocico', 'Distocico', 'Cesarea')",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "numero_crias": {
+          "type": "INT",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "condicion_madre": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "asistencia_veterinaria": {
+          "type": "TINYINT(1)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "pesajes": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_pesaje": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "peso_kg": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "ganancia_diaria_kg": {
+          "type": "DECIMAL(5,3)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "condicion_corporal": {
+          "type": "DECIMAL(3,1)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "produccion_carne": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "lote_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "fecha_evaluacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "peso_actual_kg": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "peso_objetivo_kg": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "ganancia_media_diaria_g": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "rendimiento_canal_estimado_pct": {
+          "type": "DECIMAL(4,2)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "registro_alimentacion": {
+      "scope": "finca_id = ?",
+      "writable": false,
+      "columns": {
+        "finca_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "fincas"
+        },
+        "lote_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "lotes"
+        },
+        "potrero_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "potreros"
+        },
+        "insumo_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "insumos"
+        },
+        "fecha_suministro": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "cantidad_suministrada": {
+          "type": "DECIMAL(10,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "unidad_medida": {
+          "type": "VARCHAR(20)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "costo_total": {
+          "type": "DECIMAL(10,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "registro_enfermedades": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "enfermedad_nombre": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_deteccion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "severidad": {
+          "type": "ENUM('Leve', 'Moderada', 'Grave', 'Critica')",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "requiere_aislamiento": {
+          "type": "TINYINT(1)",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "signos_clinicos": {
+          "type": "TEXT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "reportado_por_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "rotaciones_potrero": {
+      "scope": "potrero_id IN (SELECT id FROM potreros WHERE finca_id=?)",
+      "writable": false,
+      "columns": {
+        "potrero_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "potreros"
+        },
+        "lote_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "lotes"
+        },
+        "fecha_entrada": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_salida_programada": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_salida_real": {
+          "type": "DATE",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "dias_ocupacion": {
+          "type": "INT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "dias_descanso_requeridos": {
+          "type": "INT",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "estado_pasto_entrada": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "estado_pasto_salida": {
+          "type": "VARCHAR(50)",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "seguimiento_crecimiento": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "fecha_evaluacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "altura_cruz_cm": {
+          "type": "DECIMAL(5,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "perimetro_toracico_cm": {
+          "type": "DECIMAL(5,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "peso_estimado_kg": {
+          "type": "DECIMAL(6,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "evaluador_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        }
+      }
+    },
+    "tratamientos_medicos": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "diagnostico": {
+          "type": "VARCHAR(150)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "insumo_medicamento_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "insumos"
+        },
+        "dosis": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "duracion_dias": {
+          "type": "INT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_inicio": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "dias_retiro_leche": {
+          "type": "INT",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "dias_retiro_carne": {
+          "type": "INT",
+          "required": false,
+          "nullable": false,
+          "default": true,
+          "fk": null
+        },
+        "veterinario_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    },
+    "vacunaciones": {
+      "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
+      "writable": true,
+      "columns": {
+        "bovino_id": {
+          "type": "BIGINT",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": "bovinos"
+        },
+        "biologico_vacuna": {
+          "type": "VARCHAR(100)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "lote_vacuna": {
+          "type": "VARCHAR(50)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "dosis_ml": {
+          "type": "DECIMAL(5,2)",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_aplicacion": {
+          "type": "DATE",
+          "required": true,
+          "nullable": false,
+          "default": false,
+          "fk": null
+        },
+        "fecha_refuerzo": {
+          "type": "DATE",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        },
+        "responsable_id": {
+          "type": "BIGINT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": "usuarios"
+        },
+        "observaciones": {
+          "type": "TEXT",
+          "required": false,
+          "nullable": true,
+          "default": false,
+          "fk": null
+        }
+      }
+    }
+  }
+}
