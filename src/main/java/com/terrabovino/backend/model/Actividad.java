@@ -31,7 +31,7 @@ public class Actividad {
     @Column(nullable = false, length = 50)
     private String categoria;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('Baja', 'Media', 'Alta', 'Urgente')")
     private String prioridad;
 
     @Column(name = "fecha_programada", nullable = false)
@@ -58,7 +58,7 @@ public class Actividad {
     @JoinColumn(name = "responsable_id")
     private Usuario responsable;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('Pendiente', 'En Proceso', 'Completada', 'Cancelada')")
     private String estado;
 
     @Column(columnDefinition = "TEXT")

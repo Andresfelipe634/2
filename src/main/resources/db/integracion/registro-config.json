@@ -256,7 +256,7 @@
     },
     "control_fertilidad": {
       "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
-      "writable": false,
+      "writable": true,
       "columns": {
         "hembra_id": {
           "type": "BIGINT",
@@ -517,7 +517,7 @@
     },
     "eventos_calendario": {
       "scope": "finca_id = ?",
-      "writable": false,
+      "writable": true,
       "columns": {
         "finca_id": {
           "type": "BIGINT",
@@ -579,7 +579,7 @@
     },
     "gestaciones": {
       "scope": "hembra_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
-      "writable": false,
+      "writable": true,
       "columns": {
         "hembra_id": {
           "type": "BIGINT",
@@ -1239,7 +1239,7 @@
     },
     "produccion_carne": {
       "scope": "bovino_id IN (SELECT id FROM bovinos WHERE finca_id=?)",
-      "writable": false,
+      "writable": true,
       "columns": {
         "bovino_id": {
           "type": "BIGINT",

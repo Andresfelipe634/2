@@ -95,4 +95,11 @@ public class RegistroIntegracionController {
         catch(DataIntegrityViolationException ex){throw bad("Datos incompatibles, duplicados o relacion inexistente");}
         return Map.of("message","Registro almacenado");
     }
+    @GetMapping("/registros/{t}/{id}")
+    public Map<String,Object> obtener(@PathVariable String t,@PathVariable Long id,HttpServletRequest req) {
+        var x=tabla(t); var rows=db.queryForList("SELECT * FROM "+q(t)+" WHERE id=? AND ("+x.scope()+")",id,finca(req));
+        if(rows.isEmpty())throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro no encontrado");
+        return rows.get(0);
+    }
+    // TODO: autorizar edicion y eliminacion segun permisos de negocio antes de habilitarlas.
 }

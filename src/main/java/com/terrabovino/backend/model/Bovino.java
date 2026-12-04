@@ -36,7 +36,7 @@ public class Bovino {
     @Column(length = 50)
     private String nombre;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "ENUM('Macho', 'Hembra')")
     private String sexo;
 
     @Column(nullable = false, length = 50)

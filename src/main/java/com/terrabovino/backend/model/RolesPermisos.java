@@ -30,6 +30,11 @@ public class RolesPermisos {
     @Column(name = "aprobar_exportar", nullable = false)
     private Boolean aprobarExportar;
 
-    @lombok.Data @lombok.NoArgsConstructor @lombok.AllArgsConstructor
-    public static class Clave implements java.io.Serializable { private Long rolId; private Long permisoId; }
+    @lombok.Getter @lombok.Setter @lombok.NoArgsConstructor @lombok.AllArgsConstructor
+    public static class Clave implements java.io.Serializable { private Long rolId; private Long permisoId;
+        @Override public boolean equals(Object obj) {
+            return obj instanceof Clave other && java.util.Objects.equals(rolId, other.rolId) && java.util.Objects.equals(permisoId, other.permisoId);
+        }
+        @Override public int hashCode() { return java.util.Objects.hash(rolId, permisoId); }
+    }
 }
